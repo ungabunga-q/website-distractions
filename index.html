@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding and Managing Distractions</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Gradient background for the body */
+        .body-bg {
+            background-image: linear-gradient(to bottom, #dbeafe, #e0e7ff, #f3e8ff);
+        }
+        .dark .body-bg {
+            background-image: linear-gradient(to bottom, #1f2937, #111827);
+        }
+
+        /* Fade-in animation for sections */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="body-bg dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen p-4 sm:p-8 relative">
+
+    <!-- Dark Mode Toggle Button -->
+    <button id="theme-toggle" class="fixed top-4 right-4 p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 shadow-md transition-colors duration-300 z-50">
+        <!-- Moon Icon for Light Mode -->
+        <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.905a8 8 0 01-10.428-10.428 8.018 8.018 0 0010.428 10.428z"></path></svg>
+        <!-- Sun Icon for Dark Mode -->
+        <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM4.305 5.695a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 011.414-1.414l.707.707zm12.728 12.728a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 011.414-1.414l.707.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM3 10a1 1 0 01-1 1H1a1 1 0 110-2h1a1 1 0 011 1zM14.854 4.354a1 1 0 011.414 0l.707.707a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414 0l-.707-.707a1 1 0 010-1.414l.707-.707zm-9.9 9.9a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 15a5 5 0 110-10 5 5 0 010 10zm0-2a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+    </button>
+
+    <div class="container mx-auto max-w-4xl space-y-12">
+        <!-- Main Title Section -->
+        <header class="text-center py-12 px-4 bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-2xl fade-in">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600">
+                Understanding and Managing Distractions
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                Distractions are anything that takes your focus away from your current task.
+                They can be external (from the environment) or internal (from within your mind/body).
+            </p>
+        </header>
+
+        <!-- What are Distractions Today? -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 flex items-center gap-3 text-blue-500">
+                <!-- Icon for an eye with a line through it -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off"><path d="M10.5 10.5c-.328.328-.5.76-.5 1.2a2 2 0 0 0 4 0c0-.44-.172-.872-.5-1.2"/><path d="M2 12s2-4 6-4 8 4 8 4"/><path d="M22 12s-2 4-6 4-8-4-8-4"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                The High Cost of Distractions
+            </h2>
+            <p class="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                Both external and internal distractions damage focus, reduce productivity, and increase stress and fatigue. For example, workers lose ~720 hours per year to interruptions, costing businesses an estimated $650 billion!
+            </p>
+        </section>
+
+        <!-- External Distractions -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6 flex items-center gap-3 text-purple-600">
+                <!-- Icon for outside world/globe -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 0 4 10 15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0-4-10 15.3 15.3 0 0 0 4-10z"/><path d="M2 12h20"/></svg>
+                External (Outside) Distractions
+            </h2>
+            <ul class="space-y-6">
+                <!-- Digital Devices -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Phone icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone text-purple-500"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                        Digital Devices & Media
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Smartphones, social media, and apps are the biggest distractions. Notifications, FOMO, and endless scrolling fragment focus. Multitasking leads to poor attention and higher stress, and overuse is linked to anxiety and "attention residue."
+                    </p>
+                </li>
+                <!-- Workplace Noise -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Volume icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-2 text-purple-500"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        Workplace & Environmental Noise
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Noisy coworkers, traffic, background TV, and gossip reduce deep work. Frequent task-switching increases mental load and error rates, a common problem in open offices and busy homes.
+                    </p>
+                </li>
+                <!-- Social Interruptions -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- People icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users text-purple-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Social Interruptions
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Colleagues, roommates, or family asking for help or chatting. These interruptions break flow and increase fatigue, and it takes extra time and effort to refocus after each disruption.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Internal Distractions -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6 flex items-center gap-3 text-blue-500">
+                <!-- Brain icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain"><path d="M12 5a3 3 0 1 0-7.75 4.3c-1.56.84-2.8 2.58-2.25 4.9a6 6 0 0 0 5.86 4.74c1.1.1 2.26.16 3.25 0a6 6 0 0 0 5.86-4.74c.55-2.32-.69-4.06-2.25-4.9A3 3 0 1 0 12 5z"/><path d="M12 5a3 3 0 1 0 7.75 4.3c1.56.84 2.8 2.58 2.25 4.9a6 6 0 0 0-5.86 4.74c-1.1.1-2.26.16-3.25 0a6 6 0 0 0-5.86-4.74c-.55-2.32.69-4.06 2.25-4.9A3 3 0 1 0 12 5z"/></svg>
+                Internal (Inside) Distractions
+            </h2>
+            <ul class="space-y-6">
+                <!-- Mind-Wandering -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- thought bubble icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thought text-blue-500"><path d="M12 12c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M13.5 14.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M15 16.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M7 11.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M5.5 13.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M4.5 15.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/><path d="M3 17.5c.5-1.5 2-2.5 4-2.5 1.76 0 3 1 3 2.5-.5 1.5-2 2.5-4 2.5-1.76 0-3-1-3-2.5z"/></svg>
+                        Mind-Wandering and Overthinking
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Daydreams, intrusive thoughts, and mental to-do lists distract you from present tasks. This reduces comprehension and increases errors, such as a student thinking about weekend plans instead of a lecture.
+                    </p>
+                </li>
+                <!-- Emotional Stress -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Heart crack icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-crack text-blue-500"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m12 12-1-1-2.5 2.5-1.5-1.5"/></svg>
+                        Emotional Stress and Anxiety
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Deadlines, pressure, or personal issues can cloud your mental clarity. Anxiety steals focus and shrinks working memory, potentially leading to burnout or other mental health issues.
+                    </p>
+                </li>
+                <!-- Physical States -->
+                <li class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- tired/sleepy face icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bed-double text-blue-500"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4"/><path d="M16 4h4"/><path d="M17 12v6"/><path d="M22 10v6"/></svg>
+                        Physical States (Hunger, Fatigue, Discomfort)
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Sleep deprivation slows cognition and weakens attention. Hunger and discomfort shift focus to your body's needs. Ignoring these needs over time harms your health and reduces performance.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Distractions in Different Contexts -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6 flex items-center gap-3 text-purple-600">
+                <!-- Location pin icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M12 16.5s-4-6-4-9c0-3.3 2.7-6 6-6s6 2.7 6 6c0 3-4 9-4 9"/><circle cx="12" cy="7.5" r="2.5"/></svg>
+                Distractions in Different Contexts
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Academic -->
+                <div class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Graduation cap icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap text-purple-500"><path d="M21.42 10.96a2 2 0 0 0-.21-2.83l-6.66-6.66a2 2 0 0 0-2.83-.21L3.58 8.05a2 2 0 0 0-.21 2.83l6.66 6.66a2 2 0 0 0 2.83.21z"/><path d="M13.5 2.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6"/><path d="M16 16.5V11"/></svg>
+                        Academic Settings
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        Digital devices in class are top distractors. Internal stress, tiredness, and worries lead to ineffective study habits and last-minute cramming.
+                    </p>
+                </div>
+                <!-- Professional -->
+                <div class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Briefcase icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase text-purple-500"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        Professional Settings
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        Phones, emails, noise, and open offices ruin focus. Internal stress from deadlines and finances reduces the quality of work. It can take workers 25+ minutes to refocus after each interruption.
+                    </p>
+                </div>
+                <!-- Personal Life -->
+                <div class="bg-gray-100 dark:bg-gray-900 p-5 rounded-2xl shadow-inner border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold mb-2 flex items-center gap-2">
+                        <!-- Home icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home text-purple-500"><path d="M12 2l-10 10h20l-10-10z"/><path d="M4 12v10h16v-10z"/></svg>
+                        Personal Life
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        Streaming, games, and social media eat up free time. Internal fatigue, worry, and multitasking affect relationships and rest, leading to burnout and poor work-life balance.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact on Focus, Productivity, and Health -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 flex items-center gap-3 text-blue-500">
+                <!-- Chart icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/><line x1="4" x2="20" y1="20" y2="20"/></svg>
+                Impact on Focus, Productivity, and Health
+            </h2>
+            <p class="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                Constant distractions fragment focus and raise cortisol, the stress hormone. This leads to reduced output, more errors, and poor learning. Long-term effects include burnout, insomnia, anxiety, and strained relationships.
+            </p>
+        </section>
+
+        <!-- Conclusion & Tips -->
+        <section class="p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-[2rem] shadow-xl fade-in">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 flex items-center gap-3 text-purple-600">
+                <!-- Lightbulb icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 7c0 1.3.5 2.5 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 18v4"/></svg>
+                Conclusion & Tips
+            </h2>
+            <p class="mb-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                Distractions are unavoidable, but they are manageable. The first step is to recognize both external and internal triggers.
+            </p>
+            <ul class="space-y-3 list-disc list-inside text-gray-700 dark:text-gray-300">
+                <li><span class="font-semibold text-gray-900 dark:text-white">Plan your time:</span> Use time-blocking or the Pomodoro Technique.</li>
+                <li><span class="font-semibold text-gray-900 dark:text-white">Turn off notifications:</span> Disable unnecessary alerts on all your devices.</li>
+                <li><span class="font-semibold text-gray-900 dark:text-white">Take breaks:</span> Step away from your work to recharge and prevent mental fatigue.</li>
+                <li><span class="font-semibold text-gray-900 dark:text-white">Prioritize well-being:</span> Sleep well, eat on time, and address physical needs.</li>
+                <li><span class="font-semibold text-gray-900 dark:text-white">Create boundaries:</span> Politely communicate your need for focus to people and set rules for your digital media consumption.</li>
+            </ul>
+        </section>
+        
+        <footer class="text-center text-sm text-gray-500 dark:text-gray-400 py-6 fade-in">
+            &copy; 2025 Distraction Management. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript for Dark Mode Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        
+        // On page load or when dark mode is changed
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            // toggle icons
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // toggle dark mode
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // JavaScript for Fade-in on Scroll Animation
+        const sections = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+
+</body>
+</html>
